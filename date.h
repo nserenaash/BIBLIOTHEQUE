@@ -1,17 +1,24 @@
-#ifndef DATE_
-#define DATE_
+#ifndef DATE_H
+#define DATE_H
 
-class Date{
-    private:
-    int day_;
-    int month_;
-    int year_;
+//#include <string>
 
-public:
-    Date(int day, int month, int year);
-    int month() const;
-    int day() const;
-    int year() const;
-    void show() const;
+class Date {
+    private :
+    int jour_ ;
+    int mois_ ;
+    int annee_ ;
+
+    public :
+    Date(int jour=1, int mois=1, int annee=0);
+    int jour() const ;
+    int mois() const ;
+    int annee() const ;
+    bool isDate(int jour, int mois);
+    void updateJour(int new_jour);
+    void updateMois(int new_mois);
+    void updateAnnee(int new_annee);
+
 };
+
 #endif
