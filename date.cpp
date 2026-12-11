@@ -1,20 +1,39 @@
 #include "date.h"
-#include <iostream>
+#include <string>
+#include <stdexcept>
 
-Date::Date(int day, int month, int year):day_(day), month_(month), year_(year) {}
-
-int Date::month() const{
-    return month_;
+bool Date::isDate(int jour, int mois) {
+  if ((jour < 1) || (jour > 31)) return false;
+  if ((mois < 1) || (mois > 12)) return false;
+  if ((mois == 2) && (jour > 28)) return false;
+  if (((mois == 4) || (mois == 6) || (mois == 9)|| (mois == 11)) && (jour > 30)) return false;
+  return true;
 }
 
-int Date::day() const{
-    return day_;
+Date::Date(int jour, int mois, int annee) : jour_(jour), mois_(mois), annee_(annee) {
+    if (!isDate(jour, mois)) {
+    throw std::invalid_argument("Invalid date: " + std::to_string(jour) + "/"+ std::to_string(mois));
+    }
 }
 
-int Date::year() const{
-    return year_;
+int Date::jour() const {return jour_ ;}
+int Date::mois() const { return mois_ ;}
+int Date::annee() const { return annee_ ;}
+
+void Date::updateJour(int new_jour) {
+    if (!isDate(new_jour, mois_)) {
+    throw std::invalid_argument("Invalid date: " + std::to_string(new_jour) + "/"+ std::to_string(mois_));
+    }
+    jour_ = new_jour ;
 }
 
-void Date::show() const{
-    std::cout << day_ << "/" << month_ << "/" << year_ << std::endl;
+void Date::updateMois(int new_mois) {
+    if (!isDate(jour_ , new_mois)) {
+    throw std::invalid_argument("Invalid date: " + std::to_string(jour_) + "/"+ std::to_string(new_mois));
+    }
+    mois_ = new_mois ;
+}
+
+void Date::updateAnnee(int new_annee) {
+    annee_ = new_annee ;
 }
